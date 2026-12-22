@@ -26,7 +26,7 @@ From the workspace root on a machine with ROS 2 Jazzy and Gazebo Harmonic:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-rosdep install --from-paths src/xiaobot --ignore-src -r -y
+rosdep install --from-paths src/xiaobot_description --ignore-src -r -y
 colcon build --packages-select xiaobot_description
 source install/setup.bash
 ros2 launch xiaobot_description sim.launch.py
@@ -37,7 +37,7 @@ run `ros2 launch xiaobot_description display.launch.py`.
 
 | ROS topic | Use |
 | --- | --- |
-| `/diff_drive/cmd_vel` | `geometry_msgs/msg/TwistStamped` body velocity in m/s and rad/s |
+| `/cmd_vel` | `geometry_msgs/msg/Twist` body velocity in m/s and rad/s |
 | `/diff_drive/odom` | Odometry from the simulated wheel encoders |
 | `/arm_servos/commands` | `std_msgs/msg/Float64MultiArray` with left and right targets in radians |
 | `/joint_states` | Position and velocity of all four actuated joints |
@@ -47,8 +47,8 @@ With the simulation running, drive forward for two seconds and move the arms
 independently:
 
 ```bash
-ros2 topic pub -s -r 20 -t 40 /diff_drive/cmd_vel geometry_msgs/msg/TwistStamped \
-  '{header: auto, twist: {linear: {x: 0.06}}}'
+ros2 topic pub -r 20 -t 40 /cmd_vel geometry_msgs/msg/Twist \
+  '{linear: {x: 0.06}}'
 ros2 topic pub --once /arm_servos/commands std_msgs/msg/Float64MultiArray \
   '{data: [0.35, 0.10]}'
 ros2 topic echo --once /joint_states

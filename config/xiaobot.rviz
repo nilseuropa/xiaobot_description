@@ -1,0 +1,43 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 40; 44; 52
+    Fixed Frame: base_footprint
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Ground
+      Enabled: true
+      Cell Size: 0.02
+      Plane Cell Count: 24
+      Reference Frame: base_footprint
+    - Class: rviz_default_plugins/RobotModel
+      Name: XIAO Robot Kit
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/TF
+      Name: Frames
+      Enabled: false
+      Marker Scale: 0.02
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.43
+      Focal Point:
+        X: -0.035
+        Y: 0
+        Z: 0.07
+      Pitch: 0.45
+      Yaw: 0.65
+Window Geometry:
+  Width: 1100
+  Height: 800

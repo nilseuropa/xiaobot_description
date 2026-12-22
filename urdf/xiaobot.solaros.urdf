@@ -1,0 +1,220 @@
+<?xml version="1.0"?>
+<robot name="xiaobot">
+  <material name="body"><color rgba="0.74 0.79 0.83 1"/></material>
+  <material name="arm"><color rgba="0.90 0.34 0.13 1"/></material>
+  <material name="metal"><color rgba="0.50 0.54 0.58 1"/></material>
+  <material name="rubber"><color rgba="0.11 0.12 0.14 1"/></material>
+  <material name="pcb"><color rgba="0.17 0.26 0.22 1"/></material>
+
+  <!-- The ground projection of the drive axle. X forward, Y left, Z up. -->
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.01705"/>
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.065 0 0.046"/>
+      <mass value="0.250"/>
+      <inertia ixx="0.00052" ixy="0" ixz="0" iyy="0.00083" iyz="0" izz="0.00062"/>
+    </inertial>
+    <visual name="body">
+      <geometry><mesh filename="package://xiaobot_description/meshes/chassis.stl"/></geometry>
+      <material name="body"/>
+    </visual>
+    <visual name="electronics">
+      <geometry><mesh filename="package://xiaobot_description/meshes/electronics.stl"/></geometry>
+      <material name="pcb"/>
+    </visual>
+    <visual name="drive_motors">
+      <geometry><mesh filename="package://xiaobot_description/meshes/drive_motors.stl"/></geometry>
+      <material name="metal"/>
+    </visual>
+    <collision name="upper_body">
+      <origin xyz="-0.060 0 0.075" rpy="0 -0.256 0"/>
+      <geometry><box size="0.060 0.090 0.100"/></geometry>
+    </collision>
+    <collision name="leg_support">
+      <origin xyz="-0.079 0 0.018"/>
+      <geometry><box size="0.118 0.076 0.042"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="0 0.04636 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="0.04" velocity="18"/>
+  </joint>
+  <link name="left_wheel_link">
+    <inertial>
+      <mass value="0.010"/>
+      <inertia ixx="7.86e-7" ixy="0" ixz="0" iyy="1.45e-6" iyz="0" izz="7.86e-7"/>
+    </inertial>
+    <visual name="tire">
+      <geometry><mesh filename="package://xiaobot_description/meshes/left_tire.stl"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <visual name="hub">
+      <geometry><mesh filename="package://xiaobot_description/meshes/left_hub.stl"/></geometry>
+      <material name="metal"/>
+    </visual>
+    <collision>
+      <origin rpy="1.570796327 0 0"/>
+      <geometry><cylinder radius="0.01705" length="0.0084"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0 -0.04636 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="0.04" velocity="18"/>
+  </joint>
+  <link name="right_wheel_link">
+    <inertial>
+      <mass value="0.010"/>
+      <inertia ixx="7.86e-7" ixy="0" ixz="0" iyy="1.45e-6" iyz="0" izz="7.86e-7"/>
+    </inertial>
+    <visual name="tire">
+      <geometry><mesh filename="package://xiaobot_description/meshes/right_tire.stl"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <visual name="hub">
+      <geometry><mesh filename="package://xiaobot_description/meshes/right_hub.stl"/></geometry>
+      <material name="metal"/>
+    </visual>
+    <collision>
+      <origin rpy="1.570796327 0 0"/>
+      <geometry><cylinder radius="0.01705" length="0.0084"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Both ball centres lie in the same rolling contact plane as the tires. -->
+  <joint name="caster_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_link"/>
+    <origin xyz="-0.1463286 0 -0.01195"/>
+  </joint>
+  <link name="caster_link">
+    <inertial>
+      <mass value="0.008"/>
+      <inertia ixx="9.01e-6" ixy="0" ixz="0" iyy="8.32e-8" iyz="0" izz="9.01e-6"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.1463286 0 0.01195"/>
+      <geometry><mesh filename="package://xiaobot_description/meshes/casters.stl"/></geometry>
+      <material name="metal"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0333955 0"/>
+      <geometry><sphere radius="0.0051"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0333955 0"/>
+      <geometry><sphere radius="0.0051"/></geometry>
+    </collision>
+  </link>
+
+  <!-- The servo axes pass through the CAD horn centres. Positive lifts the arms. -->
+  <link name="left_servo_link"/>
+  <joint name="left_servo_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="left_servo_link"/>
+    <origin xyz="-0.0507488 0.0702409 0.0968640"/>
+  </joint>
+  <joint name="left_arm_joint" type="revolute">
+    <parent link="left_servo_link"/>
+    <child link="left_arm_link"/>
+    <axis xyz="-0.6828575 -0.7083744 -0.1786374"/>
+    <limit lower="-0.20" upper="0.80" effort="0.27" velocity="7"/>
+    <dynamics damping="0.002"/>
+  </joint>
+  <link name="left_arm_link">
+    <inertial>
+      <origin xyz="0.037 -0.012 -0.003"/>
+      <mass value="0.038"/>
+      <inertia ixx="1.25e-5" ixy="0" ixz="0" iyy="3.21e-5" iyz="0" izz="3.41e-5"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="package://xiaobot_description/meshes/left_arm.stl"/></geometry>
+      <material name="arm"/>
+    </visual>
+    <collision name="arm">
+      <origin xyz="0.044 -0.015 -0.003" rpy="0 0 -0.65"/>
+      <geometry><box size="0.094 0.040 0.030"/></geometry>
+    </collision>
+  </link>
+
+  <link name="right_servo_link"/>
+  <joint name="right_servo_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="right_servo_link"/>
+    <origin xyz="-0.0507125 -0.0702438 0.0968729"/>
+  </joint>
+  <joint name="right_arm_joint" type="revolute">
+    <parent link="right_servo_link"/>
+    <child link="right_arm_link"/>
+    <axis xyz="0.6840861 -0.7071068 0.1789588"/>
+    <limit lower="-0.20" upper="0.80" effort="0.27" velocity="7"/>
+    <dynamics damping="0.002"/>
+  </joint>
+  <link name="right_arm_link">
+    <inertial>
+      <origin xyz="0.037 0.012 -0.003"/>
+      <mass value="0.038"/>
+      <inertia ixx="1.25e-5" ixy="0" ixz="0" iyy="3.21e-5" iyz="0" izz="3.41e-5"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="package://xiaobot_description/meshes/right_arm.stl"/></geometry>
+      <material name="arm"/>
+    </visual>
+    <collision name="arm">
+      <origin xyz="0.044 0.015 -0.003" rpy="0 0 0.65"/>
+      <geometry><box size="0.094 0.040 0.030"/></geometry>
+    </collision>
+  </link>
+
+  <link name="imu_link"/>
+  <joint name="imu_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="-0.0630062 0.00046675 0.0726090" rpy="0 -1.31492757 3.14159265"/>
+  </joint>
+
+  <solar_os version="1">
+    <device name="imu0" frame="imu_link"/>
+    <device name="servo2" frame="left_servo_link"/>
+    <device name="servo1" frame="right_servo_link"/>
+    <joint name="left_wheel_joint" command="velocity">
+      <motor device="m2" polarity="-1"/>
+      <encoder device="m2-enc" ppr="12" placement="motor" polarity="1"/>
+      <transmission gear_ratio="101"/>
+      <param name="kp" value="0.05"/>
+      <param name="ki" value="0.03"/>
+      <param name="max_drive" value="0.25"/>
+      <param name="velocity_limit" value="6"/>
+      <param name="acceleration_limit" value="10"/>
+      <param name="command_timeout_ms" value="150"/>
+    </joint>
+    <joint name="right_wheel_joint" command="velocity">
+      <motor device="m1" polarity="1"/>
+      <encoder device="m1-enc" ppr="12" placement="motor" polarity="1"/>
+      <transmission gear_ratio="101"/>
+      <param name="kp" value="0.05"/>
+      <param name="ki" value="0.03"/>
+      <param name="max_drive" value="0.25"/>
+      <param name="velocity_limit" value="6"/>
+      <param name="acceleration_limit" value="10"/>
+      <param name="command_timeout_ms" value="150"/>
+    </joint>
+    <diff_drive name="base" left_joint="left_wheel_joint" right_joint="right_wheel_joint">
+      <geometry wheel_radius="0.01705" wheel_separation="0.09272"/>
+      <odometry frame="odom" base_frame="base_footprint"/>
+      <param name="command_timeout_ms" value="300"/>
+    </diff_drive>
+  </solar_os>
+</robot>
