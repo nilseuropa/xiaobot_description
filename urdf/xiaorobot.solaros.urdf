@@ -130,7 +130,7 @@
     <parent link="left_servo_link"/>
     <child link="left_arm_link"/>
     <axis xyz="-0.6828575 -0.7083744 -0.1786374"/>
-    <limit lower="-0.20" upper="0.80" effort="0.27" velocity="7"/>
+    <limit lower="-1.5" upper="1.5" effort="0.27" velocity="7"/>
     <dynamics damping="0.002"/>
   </joint>
   <link name="left_arm_link">
@@ -159,7 +159,7 @@
     <parent link="right_servo_link"/>
     <child link="right_arm_link"/>
     <axis xyz="0.6840861 -0.7071068 0.1789588"/>
-    <limit lower="-0.20" upper="0.80" effort="0.27" velocity="7"/>
+    <limit lower="-1.5" upper="1.5" effort="0.27" velocity="7"/>
     <dynamics damping="0.002"/>
   </joint>
   <link name="right_arm_link">
@@ -189,27 +189,46 @@
     <device name="imu0" frame="imu_link"/>
     <device name="servo2" frame="left_servo_link"/>
     <device name="servo1" frame="right_servo_link"/>
+    <!-- Center at 1500 us. The two servo horns move in opposite directions. -->
+    <joint name="left_arm_joint" command="position">
+      <servo provider="native" output="8" min_us="500" max_us="2500"
+             min_rad="-1.745329252" max_rad="1.745329252" frequency_hz="50"/>
+      <param name="motor_polarity" value="-1"/>
+    </joint>
+    <joint name="right_arm_joint" command="position">
+      <servo provider="native" output="42" min_us="500" max_us="2500"
+             min_rad="-1.745329252" max_rad="1.745329252" frequency_hz="50"/>
+      <param name="motor_polarity" value="1"/>
+    </joint>
     <joint name="left_wheel_joint" command="velocity">
-      <motor device="m2" polarity="-1"/>
+      <motor device="m2" polarity="1"/>
       <encoder device="m2-enc" ppr="12" placement="motor" polarity="1"/>
       <transmission gear_ratio="101"/>
-      <param name="kp" value="0.05"/>
-      <param name="ki" value="0.03"/>
-      <param name="max_drive" value="0.25"/>
+      <param name="kp" value="0.0598723888"/>
+      <param name="ki" value="0.313458651"/>
+      <param name="kd" value="0.00128957734"/>
+      <param name="tau" value="0.0649999976"/>
+      <param name="max_drive" value="0.85"/>
       <param name="velocity_limit" value="6"/>
       <param name="acceleration_limit" value="10"/>
       <param name="command_timeout_ms" value="150"/>
+      <param name="friction_bias_forward" value="0.29"/>
+      <param name="friction_bias_reverse" value="0.3"/>
     </joint>
     <joint name="right_wheel_joint" command="velocity">
       <motor device="m1" polarity="1"/>
-      <encoder device="m1-enc" ppr="12" placement="motor" polarity="1"/>
+      <encoder device="m1-enc" ppr="12" placement="motor" polarity="-1"/>
       <transmission gear_ratio="101"/>
-      <param name="kp" value="0.05"/>
-      <param name="ki" value="0.03"/>
-      <param name="max_drive" value="0.25"/>
+      <param name="kp" value="0.0442907922"/>
+      <param name="ki" value="0.237074569"/>
+      <param name="kd" value="0.000921520463"/>
+      <param name="tau" value="0.0960000008"/>
+      <param name="max_drive" value="0.85"/>
       <param name="velocity_limit" value="6"/>
       <param name="acceleration_limit" value="10"/>
       <param name="command_timeout_ms" value="150"/>
+      <param name="friction_bias_forward" value="0.34"/>
+      <param name="friction_bias_reverse" value="0.33"/>
     </joint>
     <diff_drive name="base" left_joint="left_wheel_joint" right_joint="right_wheel_joint">
       <geometry wheel_radius="0.01705" wheel_separation="0.09272"/>
