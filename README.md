@@ -35,6 +35,19 @@ ros2 launch xiaobot_description sim.launch.py
 Set `gui:=false` for a headless simulation. To inspect the description separately,
 run `ros2 launch xiaobot_description display.launch.py`.
 
+For live visualization of the physical robot, start the SolarOS bridge and run:
+
+```bash
+ros2 launch xiaobot_description visualization.launch.py
+```
+
+This launches `robot_state_publisher` and RViz. Joint positions come from the
+bridge's `/joint_states` topic. RViz uses `odom` as its fixed frame, so the
+model moves on the grid according to the bridge's `odom` → `base_footprint`
+transform. The Move Camera tool supports orbiting, panning and zooming.
+Enable `publish_tf: true` in the bridge's odometry mapping (already enabled
+in its Xiao example).
+
 | ROS topic | Use |
 | --- | --- |
 | `/cmd_vel` | `geometry_msgs/msg/Twist` body velocity in m/s and rad/s |
@@ -57,10 +70,10 @@ ros2 topic echo --once /imu/data
 
 ## SolarOS
 
-`urdf/xiaobot.solaros.urdf` is the flat URDF for the `seeed_xiao_robot`
+`urdf/xiaorobot.solaros.urdf` is the flat URDF for the `seeed_xiao_robot`
 target with the robot library installed. The Gazebo launch uses the same
 link and joint description. Copy the file to the device and load it with
-`robot model load <path>/xiaobot.solaros.urdf`. Mesh paths are only used by
+`robot model load <path>/xiaorobot.solaros.urdf`. Mesh paths are only used by
 desktop tools.
 
 | Model joint or frame | Board device |

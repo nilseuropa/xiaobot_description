@@ -9,7 +9,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     share = Path(get_package_share_directory('xiaobot_description'))
-    description = (share / 'urdf' / 'xiaobot.solaros.urdf').read_text(encoding='utf-8')
+    description = (share / 'urdf' / 'xiaorobot.solaros.urdf').read_text(encoding='utf-8')
     return LaunchDescription([
         Node(
             package='robot_state_publisher',

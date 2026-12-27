@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot name="xiaobot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:include filename="xiaobot.solaros.urdf"/>
+  <xacro:include filename="xiaorobot.solaros.urdf"/>
 
   <xacro:macro name="actuator" params="name command">
     <joint name="${name}">
